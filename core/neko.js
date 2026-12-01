@@ -63,7 +63,7 @@ export function createNeko(options = {}) {
     style.rel = "stylesheet";
     style.href = new URL("../styles/neko.css", import.meta.url).href;
     root = document.createElement("div"); root.className = "neko-web-root";
-    if (config.className) root.classList.add(...config.className.split(/\\s+/).filter(Boolean));
+    if (config.className) root.classList.add(...config.className.split(/\s+/).filter(Boolean));
     root.style.setProperty("--neko-size",config.size+"px"); root.style.setProperty("--neko-z",String(config.zIndex));
     root.style.width = config.size+"px"; root.style.height = config.size+"px";
     cat = document.createElement("div"); cat.className = "neko-web-cat"; cat.innerHTML = SVG;
