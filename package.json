@@ -1,1 +1,20 @@
-{"name":"@xk234/neko-web","version":"1.0.0","description":"A tiny modular browser desktop pet","type":"module","exports":"./index.js","license":"MIT"}
+{
+  "name": "@xk234/neko",
+  "version": "1.0.0",
+  "description": "Standalone one-script browser build of YukiOS Neko",
+  "main": "neko.js",
+  "browser": "neko.js",
+  "license": "MIT",
+  "files": [
+    "neko.js",
+    "README.md",
+    "THIRD-PARTY-LICENSES.txt"
+  ],
+  "keywords": [
+    "neko",
+    "oneko",
+    "yukios",
+    "browser",
+    "static-site"
+  ]
+}
