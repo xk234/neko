@@ -1,43 +1,39 @@
-# Neko Web
+# Neko — standalone browser library
 
-A tiny, dependency-free, browser-native desktop pet. This is a web implementation inspired by classic cursor-following Neko pets, not the original native Go/Ebitengine application.
+This repository packages the **actual Neko implementation from the active [xk234/YukiOS](https://github.com/xk234/YukiOS) source**, not a recreation.
 
-## Demo
+The standalone build is a single script: `neko.js`. It embeds the original sprite sheet and sound files, so there are no runtime asset requests, bundler requirements, or dependencies on YukiOS services.
 
-Enable GitHub Pages in Settings → Pages → Deploy from a branch → main → / (root), then visit:
-https://xk234.github.io/neko/demo/
+## Use on any static site
 
-## Install on any static website
+Add this before the closing `</body>` tag:
 
-Add this module script to your HTML:
+```html
+<script src="https://cdn.jsdelivr.net/gh/xk234/neko@main/neko.js"></script>
+<script>
+  const neko = new Neko();
+  neko.start();
+</script>
+```
 
-    <script type="module">
-      import { createNeko } from "https://xk234.github.io/neko/index.js";
-      const neko = createNeko({ followCursor: true, wander: true, draggable: true });
-      neko.mount();
-    </script>
-
-For Vite, import createNeko from the same URL in your app entry point. You can also copy/self-host the repository files. CSS is resolved relative to the library module URL, so GitHub Pages project paths and nested pages work.
-
-## Options
-
-- size: 76 — cat size in pixels
-- speed: 2.4 — movement speed per frame
-- followCursor: true — follow the pointer
-- followDistance: 115 — distance before following
-- wander: true — random wandering
-- draggable: true — allow dragging
-- zIndex: 2147483000 — overlay stacking order
-- startPosition: "bottom-right", "bottom-left", or {x,y}
-- idleAfter: 4500 — milliseconds before sleep animation
-- onClick: callback invoked when clicked
+Works with ordinary HTML pages and can be loaded from Vite, GitHub Pages, Cloudflare Pages, or other static hosting. For Vite, put `neko.js` in `public/` and use `<script src="/neko.js"></script>` (adjust the base path for project pages).
 
 ## API
 
-- neko.mount(parent?) — mount into document.body by default
-- neko.destroy() — stop and remove the pet
-- neko.setOptions(options) — update settings
-- neko.position — current {x, y}
-- neko.mounted — mount status
+```js
+const neko = new Neko();
+neko.start();   // show Neko
+neko.stop();    // remove Neko and clean up listeners/animation
+neko.destroy(); // alias for stop
+```
 
-The overlay does not block page interaction outside the cat. Reduced-motion preferences are respected. No external images or third-party runtime dependencies are used.
+Click Neko to pause/resume. Right-click for pause/resume, mute, and close controls.
+
+## Provenance
+
+Core animation, movement, state transitions, sprite coordinates, and interaction behavior are derived from:
+
+- [xk234/YukiOS — neko.js](https://github.com/xk234/YukiOS/blob/main/webos-desktop/src/apps/neko.js)
+- [YukiOS Neko assets](https://github.com/xk234/YukiOS/tree/main/webos-desktop/src/assets/neko)
+
+The YukiOS app's OS-only integration points (BaseApp, global context-menu service, and audio mixer) are replaced by small standalone browser equivalents. The Neko movement/animation/state-machine implementation is retained. Sprite and audio licensing is included in [THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt).
