@@ -59,11 +59,9 @@ export function createNeko(options = {}) {
   function mount(parent = document.body) {
     if (mounted) return api;
     if (!parent) throw new Error("Neko needs a DOM parent to mount into.");
-    style = document.createElement("style");
-    const cssUrl = new URL("../styles/neko.css", import.meta.url);
-    fetch(cssUrl).then(response => { if (!response.ok) throw new Error("CSS load failed"); return response.text(); })
-      .then(css => { if (mounted && style) style.textContent = css; })
-      .catch(() => { if (style) style.textContent = ".neko-web-root{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none}.neko-web-cat{pointer-events:auto;width:100%;height:100%}"; });
+    style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = new URL("../styles/neko.css", import.meta.url).href;
     root = document.createElement("div"); root.className = "neko-web-root";
     if (config.className) root.classList.add(...config.className.split(/\\s+/).filter(Boolean));
     root.style.setProperty("--neko-size",config.size+"px"); root.style.setProperty("--neko-z",String(config.zIndex));
